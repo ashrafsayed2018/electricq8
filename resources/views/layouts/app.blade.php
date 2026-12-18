@@ -11,9 +11,14 @@
     <meta name="description" content="@yield('meta_description', __('site.default_meta_desc'))">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <link rel="alternate" hreflang="ar" href="{{ url('/') }}">
-    <link rel="alternate" hreflang="en" href="{{ url('/en') }}">
-    <link rel="alternate" hreflang="x-default" href="{{ url('/') }}">
+    {{-- hreflang: this page's own counterpart in each language (only when both exist) --}}
+    @php $altUrls = \App\Support\LocaleUrls::alternates(); @endphp
+    @if (count($altUrls) > 1)
+        @foreach ($altUrls as $altLocale => $altUrl)
+    <link rel="alternate" hreflang="{{ $altLocale }}" href="{{ $altUrl }}">
+        @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ $altUrls['ar'] ?? reset($altUrls) }}">
+    @endif
 
     {{-- Favicon (DB setting overrides static file) --}}
     @php $faviconUrl = \App\Models\SiteSetting::get('favicon_url') ?: asset('favicon.ico'); @endphp
