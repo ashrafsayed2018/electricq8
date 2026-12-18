@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://electricq8.com/sitemap.xml
